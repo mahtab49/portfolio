@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Your Name — Portfolio</title>
+  <meta name="description" content="Software Engineer & Researcher — projects, publications, and more." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #fafaf8;
+      --bg-sec:    #f2f1ed;
+      --bg-card:   #ffffff;
+      --text:      #1a1a18;
+      --text-sec:  #6b6b66;
+      --text-ter:  #a0a09a;
+      --border:    rgba(0,0,0,0.09);
+      --border-md: rgba(0,0,0,0.16);
+      --blue-bg:   #e6f1fb;
+      --blue-text: #185fa5;
+      --green-bg:  #eaf3de;
+      --green-text:#3b6d11;
+      --green-bor: #c0dd97;
+      --amber-bg:  #faeeda;
+      --amber-text:#854f0b;
+      --amber-bor: #fac775;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg:        #181816;
+        --bg-sec:    #222220;
+        --bg-card:   #1e1e1c;
+        --text:      #e8e8e2;
+        --text-sec:  #9a9a94;
+        --text-ter:  #5e5e5a;
+        --border:    rgba(255,255,255,0.09);
+        --border-md: rgba(255,255,255,0.16);
+        --blue-bg:   #042c53;
+        --blue-text: #85b7eb;
+        --green-bg:  #173404;
+        --green-text:#c0dd97;
+        --green-bor: #3b6d11;
+        --amber-bg:  #412402;
+        --amber-text:#fac775;
+        --amber-bor: #854f0b;
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Sora', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* NAV */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--bg);
+      border-bottom: 0.5px solid var(--border);
+      padding: 0 2rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 52px;
+    }
+
+    .nav-name {
+      font-family: 'EB Garamond', serif;
+      font-size: 17px;
+      font-weight: 500;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.06em;
+      color: var(--text-sec);
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.15s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    /* MAIN */
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 4rem 2rem 6rem;
+    }
+
+    /* HEADER */
+    .header {
+      display: flex;
+      gap: 2rem;
+      align-items: flex-start;
+      margin-bottom: 3rem;
+      padding-bottom: 2.5rem;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .avatar {
+      width: 76px;
+      height: 76px;
+      border-radius: 50%;
+      background: var(--blue-bg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'EB Garamond', serif;
+      font-size: 28px;
+      font-weight: 500;
+      color: var(--blue-text);
+      flex-shrink: 0;
+      border: 0.5px solid var(--border-md);
+    }
+
+    .header-text h1 {
+      font-family: 'EB Garamond', serif;
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .role {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-ter);
+      margin-bottom: 12px;
+    }
+
+    .bio {
+      font-size: 14px;
+      color: var(--text-sec);
+      line-height: 1.75;
+      max-width: 440px;
+    }
+
+    .links {
+      display: flex;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .link-pill {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-sec);
+      border: 0.5px solid var(--border-md);
+      border-radius: 100px;
+      padding: 5px 13px;
+      text-decoration: none;
+      transition: background 0.15s, color 0.15s;
+    }
+
+    .link-pill:hover {
+      background: var(--bg-sec);
+      color: var(--text);
+    }
+
+    /* SECTION */
+    section {
+      margin-bottom: 3rem;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-ter);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 0.5px;
+      background: var(--border);
+    }
+
+    /* ABOUT */
+    .about-text {
+      font-family: 'EB Garamond', serif;
+      font-size: 19px;
+      line-height: 1.8;
+      color: var(--text);
+    }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 1.25rem;
+    }
+
+    .skill-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      padding: 5px 11px;
+      border-radius: 6px;
+      background: var(--bg-sec);
+      color: var(--text-sec);
+      border: 0.5px solid var(--border);
+    }
+
+    /* PROJECTS */
+    .project-card {
+      background: var(--bg-card);
+      border: 0.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.3rem;
+      margin-bottom: 10px;
+      transition: border-color 0.15s;
+    }
+
+    .project-card:hover { border-color: var(--border-md); }
+
+    .project-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-bottom: 6px;
+    }
+
+    .project-title {
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    .badge {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .badge-active   { background: var(--green-bg); color: var(--green-text); border: 0.5px solid var(--green-bor); }
+    .badge-done     { background: var(--bg-sec);   color: var(--text-ter);   border: 0.5px solid var(--border); }
+    .badge-wip      { background: var(--amber-bg); color: var(--amber-text); border: 0.5px solid var(--amber-bor); }
+
+    .project-desc {
+      font-size: 13px;
+      color: var(--text-sec);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .stack {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .stack-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--blue-text);
+      background: var(--blue-bg);
+      padding: 3px 8px;
+      border-radius: 5px;
+    }
+
+    /* PUBLICATIONS */
+    .paper-row {
+      display: flex;
+      gap: 1.25rem;
+      align-items: flex-start;
+      padding: 1rem 0;
+      border-bottom: 0.5px solid var(--border);
+    }
+
+    .paper-row:last-child { border-bottom: none; }
+
+    .paper-year {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-ter);
+      min-width: 36px;
+      padding-top: 3px;
+    }
+
+    .paper-title {
+      font-family: 'EB Garamond', serif;
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .paper-venue {
+      font-size: 12px;
+      color: var(--text-sec);
+      margin-bottom: 8px;
+    }
+
+    .paper-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .paper-tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--text-sec);
+      background: var(--bg-sec);
+      border: 0.5px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 100px;
+    }
+
+    /* FOOTER */
+    footer {
+      border-top: 0.5px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--text-ter);
+    }
+
+    /* FADE IN */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .header, section {
+      animation: fadeUp 0.5s ease both;
+    }
+
+    section:nth-of-type(1) { animation-delay: 0.05s; }
+    section:nth-of-type(2) { animation-delay: 0.10s; }
+    section:nth-of-type(3) { animation-delay: 0.15s; }
+    section:nth-of-type(4) { animation-delay: 0.20s; }
+
+    /* RESPONSIVE */
+    @media (max-width: 540px) {
+      .header { flex-direction: column; gap: 1rem; }
+      nav { padding: 0 1rem; }
+      .nav-links { gap: 1rem; }
+      main { padding: 2.5rem 1.25rem 4rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-name">Your Name</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#publications">Papers</a></li>
+  </ul>
+</nav>
+
+<main>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="avatar">YN</div>
+    <div class="header-text">
+      <h1>Your Name</h1>
+      <div class="role">Software Engineer &amp; Researcher</div>
+      <p class="bio">
+        Building reliable systems at the intersection of software engineering and applied research. Based in Dhaka, Bangladesh.
+      </p>
+      <div class="links">
+        <a class="link-pill" href="https://github.com/yourusername" target="_blank" rel="noopener">GitHub</a>
+        <a class="link-pill" href="https://linkedin.com/in/yourusername" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="link-pill" href="https://scholar.google.com" target="_blank" rel="noopener">Google Scholar</a>
+        <a class="link-pill" href="mailto:you@email.com">Email</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="section-label">About</div>
+    <p class="about-text">
+      I'm a software engineer with a focus on systems design, distributed computing, and machine learning infrastructure. I enjoy working on problems that sit at the boundary of theory and practice — building things that are both rigorous and useful.
+    </p>
+    <div class="skills-grid">
+      <span class="skill-tag">Python</span>
+      <span class="skill-tag">Go</span>
+      <span class="skill-tag">C++</span>
+      <span class="skill-tag">Distributed Systems</span>
+      <span class="skill-tag">Machine Learning</span>
+      <span class="skill-tag">Cloud Architecture</span>
+      <span class="skill-tag">REST APIs</span>
+      <span class="skill-tag">Kubernetes</span>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects">
+    <div class="section-label">Projects</div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Project Alpha</div>
+        <span class="badge badge-active">Active</span>
+      </div>
+      <p class="project-desc">A distributed task scheduling system designed for high-throughput workloads. Handles millions of jobs per hour with automatic failover and load balancing.</p>
+      <div class="stack">
+        <span class="stack-tag">Go</span>
+        <span class="stack-tag">Redis</span>
+        <span class="stack-tag">Kubernetes</span>
+        <span class="stack-tag">gRPC</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Project Beta</div>
+        <span class="badge badge-done">Completed</span>
+      </div>
+      <p class="project-desc">An open-source CLI tool for automating infrastructure provisioning across multi-cloud environments. Used by 500+ developers.</p>
+      <div class="stack">
+        <span class="stack-tag">Python</span>
+        <span class="stack-tag">Terraform</span>
+        <span class="stack-tag">AWS</span>
+        <span class="stack-tag">GCP</span>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-top">
+        <div class="project-title">Project Gamma</div>
+        <span class="badge badge-wip">In progress</span>
+      </div>
+      <p class="project-desc">Research prototype for efficient vector similarity search at scale, exploring approximate nearest neighbor algorithms with novel indexing strategies.</p>
+      <div class="stack">
+        <span class="stack-tag">C++</span>
+        <span class="stack-tag">FAISS</span>
+        <span class="stack-tag">CUDA</span>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- PUBLICATIONS -->
+  <section id="publications">
+    <div class="section-label">Publications</div>
+
+    <div class="paper-row">
+      <div class="paper-year">2024</div>
+      <div>
+        <div class="paper-title">Efficient Scheduling in Heterogeneous Distributed Systems</div>
+        <div class="paper-venue">IEEE International Conference on Distributed Computing Systems (ICDCS)</div>
+        <div class="paper-tags">
+          <span class="paper-tag">Distributed Systems</span>
+          <span class="paper-tag">Scheduling</span>
+          <span class="paper-tag">Performance</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper-row">
+      <div class="paper-year">2023</div>
+      <div>
+        <div class="paper-title">A Survey of Approximate Nearest Neighbor Search Methods</div>
+        <div class="paper-venue">ACM Computing Surveys</div>
+        <div class="paper-tags">
+          <span class="paper-tag">Vector Search</span>
+          <span class="paper-tag">Survey</span>
+          <span class="paper-tag">ANN</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="paper-row">
+      <div class="paper-year">2022</div>
+      <div>
+        <div class="paper-title">Reducing Cold-Start Latency in Serverless Platforms</div>
+        <div class="paper-venue">USENIX Annual Technical Conference (ATC)</div>
+        <div class="paper-tags">
+          <span class="paper-tag">Serverless</span>
+          <span class="paper-tag">Cloud</span>
+          <span class="paper-tag">Latency</span>
+        </div>
+      </div>
+    </div>
+
+  </section>
+
+</main>
+
+<footer>
+  Built with HTML &amp; CSS &middot; Hosted on GitHub Pages
+</footer>
+
+</body>
+</html>
